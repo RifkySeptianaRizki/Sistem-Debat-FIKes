@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debat Calon KAHIM IKP</title>
+    <link rel="icon" type="image/png" href="img/Logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="sub-judul">Debat Calon</h1>
+            <h1 class="judul-utama">ketua hima keperawatan</h1>
+            <div class="header-controls">
+                <h2 id="round-title">Babak 1</h2>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <div id="lawan-selection">
+                <p id="instruction-text"></p>
+                
+                <div id="lawan-spinner-container">
+                    <div class="spinner-slot">
+                        <div class="slot-label pro">PRO</div>
+                        <div class="slot-viewport">
+                            <div class="slot-track" id="pro-track"></div>
+                        </div>
+                        <div class="slot-pointer"></div>
+                    </div>
+                    
+                    <div class="vs-text">VS</div>
+                    
+                    <div class="spinner-slot">
+                        <div class="slot-label contra">KONTRA</div>
+                        <div class="slot-viewport">
+                            <div class="slot-track" id="contra-track"></div>
+                        </div>
+                        <div class="slot-pointer"></div>
+                    </div>
+                </div>
+                
+                <button id="gacha-lawan-button">SPIN LAWAN</button>
+            </div>
+
+            <div id="mosi-selection" class="hidden">
+                <div id="mosi-spinner-container">
+                    <div class="spinner-pointer"></div>
+                    <div id="mosi-spinner"></div>
+                </div>
+                <button id="gacha-mosi-button">SPIN MOSI</button>
+            </div>
+            
+            <div id="final-result" class="hidden">
+                 <div id="final-result-display">
+                     </div>
+                 <p id="final-mosi-display" style="font-size: 1.3rem; margin-top: 20px;"></p>
+                 <button id="next-round-button">Lanjut ke Babak Selanjutnya</button>
+            </div>
+
+             <div id="end-screen" class="hidden">
+                <h2>SESI DEBAT TELAH SELESAI</h2>
+            </div>
+        </main>
+
+        <button id="toggle-history-btn" title="Tampilkan/Sembunyikan Riwayat">
+            <img src="img/4.png" alt="Ikon Riwayat">
+        </button>
+        
+        <div class="history-container">
+            <h3>Riwayat Babak</h3>
+            <div id="history-log">
+                <p>Belum ada babak yang selesai.</p>
+            </div>
+            <button id="reset-button" title="Mulai ulang dari awal">RESET</button>
+        </div>
+    </div>
+
+    <audio id="gacha-sound" src="audio/shuffling.mp3" preload="auto"></audio>
+    <audio id="reveal-sound-short" src="audio/reveal.mp3" preload="auto"></audio>
+    <audio id="spinner-sound" src="audio/shuffling.mp3" preload="auto"></audio>
+    <audio id="success-sound" src="audio/reveal.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+
+    <div id="mosi-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>Mosi Terpilih!</h3>
+            <p id="modal-mosi-text"></p>
+            <button id="close-modal-button">LANJUTKAN</button>
+        </div>
+    </div>
+</body>
+</html>
